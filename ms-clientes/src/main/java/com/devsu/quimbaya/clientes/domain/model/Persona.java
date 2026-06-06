@@ -9,7 +9,7 @@ import lombok.experimental.SuperBuilder;
  * <p>Es la superclase de {@link Cliente} (relación de herencia exigida por el
  * dominio del negocio: "un cliente es un tipo de persona"). Se declara
  * {@code abstract} porque una Persona nunca existe por sí sola en este
- * contexto: siempre es un Cliente (no hay endpoint ni caso de uso de Persona).</p>
+ * contexto: siempre es un Cliente.</p>
  *
  * <p><b>Pureza hexagonal:</b> es un POJO de dominio sin dependencias de
  * frameworks (sin JPA, sin Spring). La representación persistente vive aparte,
