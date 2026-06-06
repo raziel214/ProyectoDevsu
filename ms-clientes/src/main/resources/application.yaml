@@ -57,7 +57,7 @@ spring:
     virtual-host: ${RABBITMQ_VHOST:itilsupport}
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8085}
 
 # ============================================================
 # VaultTokenResolver (corre antes de Spring): login userpass.
