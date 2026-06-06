@@ -1,4 +1,4 @@
-package com.devsu.quimbaya.clientes.cliente.domain.model;
+package com.devsu.quimbaya.clientes.domain.model;
 
 /**
  * Género de una {@link Persona}.

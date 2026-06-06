@@ -1,4 +1,4 @@
-package com.devsu.quimbaya.clientes.cliente.domain.model;
+package com.devsu.quimbaya.clientes.domain.model;
 
 import lombok.Getter;
 import lombok.experimental.SuperBuilder;
@@ -7,8 +7,9 @@ import lombok.experimental.SuperBuilder;
  * Entidad base del dominio que representa los datos personales comunes.
  *
  * <p>Es la superclase de {@link Cliente} (relación de herencia exigida por el
- * dominio del negocio). Se declara {@code abstract} porque una Persona nunca
- * existe por sí sola en este contexto: siempre es un Cliente.</p>
+ * dominio del negocio: "un cliente es un tipo de persona"). Se declara
+ * {@code abstract} porque una Persona nunca existe por sí sola en este
+ * contexto: siempre es un Cliente (no hay endpoint ni caso de uso de Persona).</p>
  *
  * <p><b>Pureza hexagonal:</b> es un POJO de dominio sin dependencias de
  * frameworks (sin JPA, sin Spring). La representación persistente vive aparte,
