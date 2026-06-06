@@ -69,6 +69,15 @@
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+		<!-- Migraciones de BD versionadas (schema como código) -->
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+		</dependency>
 		<!-- Solo el módulo de cifrado para hashear contraseñas con BCrypt. -->
 		<dependency>
 			<groupId>org.springframework.security</groupId>

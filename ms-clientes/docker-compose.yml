@@ -32,7 +32,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devsu_clientes
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-devsu}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-devsu}
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
       # --- RabbitMQ (alias "rabbitmq") ---
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: 5672
