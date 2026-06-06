@@ -1,0 +1,52 @@
+version: '3.8'
+
+# ============================================================
+# ms-clientes — microservicio de Clientes
+# Construye la imagen desde el Dockerfile y se une a la red
+# externa "devsu_network" (donde viven postgres y rabbitmq de infra/).
+# La configuración entra por variables de entorno (12-factor):
+# sobreescriben lo que haya en application.yaml.
+# ============================================================
+# Requisitos previos:
+#   1. Infra arriba:  (carpeta ../infra) docker compose up -d
+#   2. Red creada:    docker network create devsu_network
+# Uso:  docker compose up -d --build
+# Health: http://localhost:8085/actuator/health
+# ============================================================
+
+services:
+
+  ms-clientes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devsu/ms-clientes:1.0.0
+    container_name: ms-clientes
+    restart: unless-stopped
+    ports:
+      - "${MS_CLIENTES_PORT:-8085}:8080"
+    environment:
+      # --- Base de datos (Postgres de infra, alias "postgres") ---
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devsu_clientes
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-devsu}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-devsu}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      # --- RabbitMQ (alias "rabbitmq") ---
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USER:-devsu}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-devsu}
+      SPRING_RABBITMQ_VIRTUAL_HOST: ${RABBITMQ_VHOST:-devsu}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    networks:
+      - devsu_network
+
+networks:
+  devsu_network:
+    name: devsu_network
+    external: true
