@@ -16,7 +16,10 @@ spring:
       kv:
         enabled: true
         backend: secret
+        # Ambos contextos apuntan a la ruta permitida por la policy devsu-reader
+        # (si no, application-name usaría spring.application.name="ms-clientes" -> 403).
         default-context: dev/devsu/ms-clientes
+        application-name: dev/devsu/ms-clientes
 
   # ============================================================
   # Datasource — usuario y clave vienen de Vault (secret/devsu/ms-clientes);
