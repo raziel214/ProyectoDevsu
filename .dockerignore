@@ -1,0 +1,61 @@
+# ============================================================
+# .dockerignore — ms-clientes
+# Reduce el contexto de build enviado al daemon Docker.
+# Mantener SOLO lo necesario para compilar dentro de la imagen:
+#   pom.xml, mvnw, .mvn/ y src/
+# ============================================================
+
+# ---------- Artefactos de compilación ----------
+target/
+*.jar
+*.war
+*.class
+
+# ---------- Control de versiones ----------
+.git/
+.gitignore
+.gitattributes
+
+# ---------- IDEs / editores ----------
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+out/
+bin/
+
+# ---------- Docker / infra (no se necesitan dentro del build) ----------
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# ---------- Documentación / contratos / scripts ----------
+*.md
+README*
+HELP.md
+../contracts/
+../infra/
+../postman/
+
+# ---------- Secretos y entornos ----------
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# ---------- Sistema operativo / temporales ----------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*~
+
+# ---------- Reportes de test ----------
+**/surefire-reports/
+**/failsafe-reports/
+jacoco.exec
