@@ -9,6 +9,7 @@ la API y el historial de git sean **consistentes, predecibles y profesionales**.
 | [01-api-first.md](01-api-first.md) | **API First** | El contrato de la API se diseña **antes** que el código |
 | [02-conventional-commits.md](02-conventional-commits.md) | **Conventional Commits** | Mensajes de commit con formato estándar y semántico |
 | [03-git-flow.md](03-git-flow.md) | **Git Flow** | Modelo de ramas para organizar el trabajo y las entregas |
+| [04-patrones-diseno.md](04-patrones-diseno.md) | **Patrones de Diseño** | Qué patrón usamos, dónde y por qué (y cuáles NO forzamos) |
 
 ## Principios transversales aplicados
 

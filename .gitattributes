@@ -1,2 +1,44 @@
-/mvnw text eol=lf
-*.cmd text eol=crlf
+# ============================================================
+# .gitattributes — Proyecto Devsu (monorepo)
+# Normaliza fin de línea (CRLF/LF) para que el código generado en
+# Windows funcione dentro de los contenedores Linux. Evita el bug
+# clásico "bad interpreter: /bin/sh^M" en scripts y wrappers.
+# ============================================================
+
+# Por defecto: git decide texto vs binario y normaliza a LF en el repo
+* text=auto
+
+# ---------- Código y configuración (forzar LF) ----------
+*.java   text eol=lf
+*.xml    text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.json   text eol=lf
+*.sql    text eol=lf
+*.properties text eol=lf
+*.md     text eol=lf
+*.txt    text eol=lf
+*.sh     text eol=lf
+*.feature text eol=lf
+Dockerfile text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.dockerignore text eol=lf
+
+# ---------- Maven Wrapper ----------
+mvnw      text eol=lf
+mvnw.cmd  text eol=crlf
+*.cmd     text eol=crlf
+*.bat     text eol=crlf
+
+# ---------- Binarios (sin conversión ni diff) ----------
+*.jar    binary
+*.war    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.keystore binary
+*.p12    binary

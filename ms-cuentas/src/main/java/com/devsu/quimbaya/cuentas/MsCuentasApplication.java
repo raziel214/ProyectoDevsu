@@ -1,4 +1,4 @@
-package com.devsu.quimbaya.ms_cuentas;
+package com.devsu.quimbaya.cuentas;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

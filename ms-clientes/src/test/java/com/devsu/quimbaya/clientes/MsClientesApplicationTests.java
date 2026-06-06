@@ -1,10 +1,10 @@
-package com.devsu.quimbaya.ms_cuentas;
+package com.devsu.quimbaya.clientes;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class MsCuentasApplicationTests {
+class MsClientesApplicationTests {
 
 	@Test
 	void contextLoads() {
