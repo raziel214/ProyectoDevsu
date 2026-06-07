@@ -4,6 +4,7 @@ import com.devsu.quimbaya.cuentas.application.port.in.ActualizarCuentaUseCase;
 import com.devsu.quimbaya.cuentas.application.port.in.ConsultarCuentaUseCase;
 import com.devsu.quimbaya.cuentas.application.port.in.CrearCuentaUseCase;
 import com.devsu.quimbaya.cuentas.domain.model.Cuenta;
+import com.devsu.quimbaya.cuentas.infrastructure.web.dto.ActualizarCuentaRequest;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.CuentaRequest;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.CuentaResponse;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.ErrorResponse;
@@ -78,7 +79,7 @@ public class CuentaController {
             @ApiResponse(responseCode = "404", description = "Cuenta no encontrada",
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     })
-    public CuentaResponse actualizar(@PathVariable Long id, @Valid @RequestBody CuentaRequest request) {
+    public CuentaResponse actualizar(@PathVariable Long id, @Valid @RequestBody ActualizarCuentaRequest request) {
         Cuenta cuenta = actualizarCuentaUseCase.actualizar(id, mapper.toActualizarCommand(request));
         return mapper.toResponse(cuenta);
     }

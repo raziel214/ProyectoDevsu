@@ -57,7 +57,7 @@ paths:
               $ref: '#/components/schemas/CuentaRequest'
             example:
               numeroCuenta: "478758"
-              tipoCuenta: AHORRO
+              tipoCuenta: AHORROS
               saldoInicial: 2000
               estado: true
               clienteId: jlema
@@ -327,7 +327,7 @@ components:
   schemas:
     TipoCuenta:
       type: string
-      enum: [AHORRO, CORRIENTE]
+      enum: [AHORROS, CORRIENTE]
 
     TipoMovimiento:
       type: string

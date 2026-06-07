@@ -3,6 +3,7 @@ package com.devsu.quimbaya.cuentas.infrastructure.web.mapper;
 import com.devsu.quimbaya.cuentas.application.port.in.ActualizarCuentaCommand;
 import com.devsu.quimbaya.cuentas.application.port.in.CrearCuentaCommand;
 import com.devsu.quimbaya.cuentas.domain.model.Cuenta;
+import com.devsu.quimbaya.cuentas.infrastructure.web.dto.ActualizarCuentaRequest;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.CuentaRequest;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.CuentaResponse;
 import org.springframework.stereotype.Component;
@@ -18,8 +19,8 @@ public class CuentaWebMapper {
                 r.numeroCuenta(), r.tipoCuenta(), r.saldoInicial(), r.estado(), r.clienteId());
     }
 
-    /** En actualización solo se cambian tipoCuenta y estado. */
-    public ActualizarCuentaCommand toActualizarCommand(CuentaRequest r) {
+    /** En actualización solo se cambian tipoCuenta y estado (campos editables). */
+    public ActualizarCuentaCommand toActualizarCommand(ActualizarCuentaRequest r) {
         return new ActualizarCuentaCommand(r.tipoCuenta(), r.estado());
     }
 
