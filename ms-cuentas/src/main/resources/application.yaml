@@ -44,7 +44,9 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/internos-dev}
+          # Validación por firma (JWKS), sin chequear el issuer. Evita el
+          # mismatch entre host (localhost:8081) y Docker (keycloak:8080).
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8081/realms/internos-dev/protocol/openid-connect/certs}
 
   # ============================================================
   # RabbitMQ — para la comunicación asíncrona (consumir ClienteEvent)

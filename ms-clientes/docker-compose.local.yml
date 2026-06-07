@@ -29,8 +29,8 @@ services:
       VAULT_USERPASS_PASSWORD: ${VAULT_USERPASS_PASSWORD:-Devsu.Reader.2026}
       # Base de datos (alias interno "postgres")
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devsu_clientes
-      # Keycloak (alias interno "keycloak", puerto INTERNO 8080, no el 8081 del host)
-      KEYCLOAK_ISSUER_URI: http://keycloak:8080/realms/internos-dev
+      # Keycloak: JWKS por el alias interno (valida la firma, sin issuer)
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/internos-dev/protocol/openid-connect/certs
       # RabbitMQ (alias "rabbitmq" en itil_network, puerto INTERNO 5672)
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: 5672
