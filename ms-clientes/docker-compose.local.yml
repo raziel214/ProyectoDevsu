@@ -1,0 +1,49 @@
+# ============================================================
+# ms-clientes — Compose LOCAL (desarrollo)
+# Corre el contenedor contra la infra "itilsupport" YA en marcha,
+# uniéndose a la red existente itilsupport_network_dev (donde están
+# postgres, keycloak y vault). Usa los alias internos de esa red.
+#
+# Para la ENTREGA se usa docker-compose.yml (red devsu_network
+# autocontenida). Este archivo es solo para probar en local.
+# ============================================================
+# Uso:  docker compose -f docker-compose.local.yml up -d --build
+# Health: http://localhost:8085/actuator/health
+# ============================================================
+
+services:
+
+  ms-clientes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devsu/ms-clientes:1.0.0
+    container_name: ms-clientes
+    restart: unless-stopped
+    ports:
+      - "8085:8080"
+    environment:
+      SERVER_PORT: 8080
+      # Vault (alias interno de la red itilsupport)
+      VAULT_URI: http://vault:8200
+      VAULT_USERPASS_PASSWORD: ${VAULT_USERPASS_PASSWORD:-Devsu.Reader.2026}
+      # Base de datos (alias interno "postgres")
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devsu_clientes
+      # Keycloak (alias interno "keycloak", puerto INTERNO 8080, no el 8081 del host)
+      KEYCLOAK_ISSUER_URI: http://keycloak:8080/realms/internos-dev
+      # RabbitMQ (alias "rabbitmq" en itil_network, puerto INTERNO 5672)
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+    networks:
+      # Postgres/Keycloak/Vault viven aquí
+      - itilsupport_network_dev
+      # RabbitMQ vive aquí (red distinta)
+      - itil_network
+
+networks:
+  itilsupport_network_dev:
+    name: itilsupport_network_dev
+    external: true
+  itil_network:
+    name: itil_network
+    external: true

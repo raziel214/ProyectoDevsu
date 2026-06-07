@@ -1,5 +1,3 @@
-version: '3.8'
-
 # ============================================================
 # ms-clientes — microservicio de Clientes
 # Construye la imagen desde el Dockerfile y se une a la red
