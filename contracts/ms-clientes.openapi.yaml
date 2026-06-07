@@ -23,13 +23,6 @@ paths:
       tags: [Clientes]
       summary: Listar clientes
       operationId: listarClientes
-      parameters:
-        - name: estado
-          in: query
-          required: false
-          description: Filtro opcional por estado (activo/inactivo)
-          schema:
-            type: boolean
       responses:
         '200':
           description: Lista de clientes
@@ -94,7 +87,7 @@ paths:
           $ref: '#/components/responses/NotFound'
     put:
       tags: [Clientes]
-      summary: Actualizar cliente (total)
+      summary: Actualizar cliente
       operationId: actualizarCliente
       requestBody:
         required: true
@@ -115,27 +108,6 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
-    patch:
-      tags: [Clientes]
-      summary: Actualizar cliente (parcial)
-      operationId: actualizarParcialCliente
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ClientePatchRequest'
-      responses:
-        '200':
-          description: Cliente actualizado
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ClienteResponse'
-        '400':
-          $ref: '#/components/responses/BadRequest'
-        '404':
-          $ref: '#/components/responses/NotFound'
     delete:
       tags: [Clientes]
       summary: Eliminar cliente
@@ -225,18 +197,6 @@ components:
         estado:
           type: boolean
           example: true
-
-    ClientePatchRequest:
-      type: object
-      description: Campos opcionales para actualización parcial
-      properties:
-        nombre: { type: string, minLength: 2, maxLength: 120 }
-        genero: { $ref: '#/components/schemas/Genero' }
-        edad: { type: integer, minimum: 0, maximum: 120 }
-        direccion: { type: string, maxLength: 200 }
-        telefono: { type: string, maxLength: 20 }
-        contrasena: { type: string, minLength: 4, maxLength: 100 }
-        estado: { type: boolean }
 
     ClienteResponse:
       type: object

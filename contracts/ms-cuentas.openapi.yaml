@@ -29,13 +29,6 @@ paths:
       tags: [Cuentas]
       summary: Listar cuentas
       operationId: listarCuentas
-      parameters:
-        - name: clienteId
-          in: query
-          required: false
-          description: Filtro opcional por cliente
-          schema:
-            type: string
       responses:
         '200':
           description: Lista de cuentas
@@ -100,29 +93,8 @@ paths:
           $ref: '#/components/responses/NotFound'
     put:
       tags: [Cuentas]
-      summary: Actualizar cuenta (total)
+      summary: Actualizar cuenta (campos editables)
       operationId: actualizarCuenta
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CuentaUpdateRequest'
-      responses:
-        '200':
-          description: Cuenta actualizada
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CuentaResponse'
-        '400':
-          $ref: '#/components/responses/BadRequest'
-        '404':
-          $ref: '#/components/responses/NotFound'
-    patch:
-      tags: [Cuentas]
-      summary: Actualizar cuenta (parcial)
-      operationId: actualizarParcialCuenta
       requestBody:
         required: true
         content:
@@ -147,11 +119,6 @@ paths:
       tags: [Movimientos]
       summary: Listar movimientos
       operationId: listarMovimientos
-      parameters:
-        - name: numeroCuenta
-          in: query
-          required: false
-          schema: { type: string }
       responses:
         '200':
           description: Lista de movimientos

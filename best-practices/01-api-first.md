@@ -48,6 +48,41 @@ Es lo opuesto a *code-first*, donde la API "emerge" del código ya escrito.
 4. **La documentación viva** (Swagger UI) se genera del código pero debe
    **coincidir** con el OpenAPI de `contracts/`.
 
+## Selección de verbos REST (decisión de diseño)
+
+El enunciado pide *"Manejar los verbos: Get, Post, Put, Patch, Delete, **para las
+acciones que apliquen según su criterio**"*. La coletilla es clave: **no exige
+implementar los 5 verbos en cada recurso**, sino usar el verbo que corresponda a
+cada acción, a criterio del desarrollador.
+
+Nuestro criterio (REST estándar) por recurso:
+
+| Recurso | GET | POST | PUT | PATCH | DELETE | Notas |
+|---------|:---:|:----:|:---:|:-----:|:------:|-------|
+| **Cliente** | ✅ | ✅ | ✅ | ➖ | ✅ | CRUD completo (F1) |
+| **Cuenta** | ✅ | ✅ | ✅ | ➖ | — | CRU (F1); sin DELETE (no se borran cuentas) |
+| **Movimiento** | ✅ | ✅ | ✅ | ➖ | — | CRU (F1) |
+
+**¿Por qué omitimos PATCH (➖)?** Decisión consciente, amparada en *"según su
+criterio"*:
+
+- **PUT ya cubre la acción "Actualizar"** de F1. Un `PATCH` (actualización
+  parcial) no aporta una **acción de negocio distinta** en este dominio.
+- Añadirlo duplicaría endpoints y superficie de pruebas sin valor funcional.
+- **El contrato describe exactamente lo implementado** (no promete PATCH que no
+  exista) → sin *contract drift*.
+
+**Matiz por recurso en el PUT** (mismo verbo, distinto alcance, por reglas de
+negocio):
+
+- **Cliente → PUT total** (`ClienteRequest`): todos sus datos son editables
+  (nombre, dirección, teléfono, clave...). La identidad (`identificacion`,
+  `clienteId`) no cambia.
+- **Cuenta → PUT acotado** (`CuentaUpdateRequest`: solo `tipoCuenta` + `estado`):
+  el `saldoDisponible` es un **invariante del *ledger*** — solo cambia vía
+  movimientos (F2), nunca por edición directa. Editarlo a mano rompería la
+  trazabilidad contable.
+
 ## Herramientas
 
 - **OpenAPI 3.0** — lenguaje del contrato.
