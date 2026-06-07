@@ -50,4 +50,7 @@ public class MovimientoJpaEntity {
 
     @Column(name = "cuenta_id", nullable = false)
     private Long cuentaId;
+
+    @Column(length = 255)
+    private String descripcion;
 }

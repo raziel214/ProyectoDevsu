@@ -62,6 +62,7 @@ public class MovimientoService implements
                 .valor(command.valor())
                 .saldo(nuevoSaldo)
                 .cuentaId(cuenta.getId())
+                .descripcion(command.descripcion())
                 .build();
 
         return movimientoRepository.guardar(movimiento);
@@ -80,28 +81,22 @@ public class MovimientoService implements
         return movimientoRepository.listar();
     }
 
+    /**
+     * Actualiza SOLO la descripción del movimiento (metadata no financiera).
+     *
+     * <p>El ledger es inmutable: {@code valor}, {@code saldo}, {@code fecha} y
+     * {@code tipoMovimiento} no se modifican. Esto preserva la trazabilidad
+     * contable (un saldo siempre = suma de movimientos). Para "corregir" un
+     * monto, lo correcto es registrar un movimiento de reversa, no editar este.</p>
+     */
     @Override
     @Transactional
     public Movimiento actualizar(Long id, ActualizarMovimientoCommand command) {
         Movimiento existente = movimientoRepository.buscarPorId(id)
                 .orElseThrow(() -> new MovimientoNoEncontradoException(id));
 
-        Cuenta cuenta = cuentaRepository.buscarPorId(existente.getCuentaId())
-                .orElseThrow(() -> new CuentaNoEncontradaException(existente.getCuentaId()));
-
-        // Ajustar el saldo de la cuenta por la diferencia (nuevo valor - anterior)
-        BigDecimal delta = command.valor().subtract(existente.getValor());
-        BigDecimal nuevoSaldoCuenta = cuenta.getSaldoDisponible().add(delta);
-        if (nuevoSaldoCuenta.compareTo(BigDecimal.ZERO) < 0) {
-            throw new SaldoNoDisponibleException();
-        }
-
-        cuentaRepository.guardar(cuenta.toBuilder().saldoDisponible(nuevoSaldoCuenta).build());
-
         Movimiento actualizado = existente.toBuilder()
-                .valor(command.valor())
-                .tipoMovimiento(TipoMovimiento.desde(command.valor()))
-                .saldo(nuevoSaldoCuenta)
+                .descripcion(command.descripcion())
                 .build();
 
         return movimientoRepository.guardar(actualizado);

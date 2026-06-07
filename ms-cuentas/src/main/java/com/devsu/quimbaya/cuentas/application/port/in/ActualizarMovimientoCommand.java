@@ -1,15 +1,15 @@
 package com.devsu.quimbaya.cuentas.application.port.in;
 
-import java.math.BigDecimal;
-
 /**
  * Datos de entrada para actualizar un movimiento
  * ({@link ActualizarMovimientoUseCase}, F1 "CRU").
  *
- * <p>Permite corregir el {@code valor} del movimiento. Al actualizarlo, el saldo
- * de la cuenta se ajusta por la diferencia respecto al valor anterior.</p>
+ * <p>El ledger es inmutable: {@code valor}, {@code saldo}, {@code fecha} y
+ * {@code tipoMovimiento} NO se pueden cambiar. Solo se edita la
+ * {@code descripcion} (metadata no financiera). Para corregir un monto se
+ * registra un movimiento de reversa.</p>
  */
 public record ActualizarMovimientoCommand(
-        BigDecimal valor
+        String descripcion
 ) {
 }

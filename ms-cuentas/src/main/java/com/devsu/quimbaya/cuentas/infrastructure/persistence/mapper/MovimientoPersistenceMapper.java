@@ -19,6 +19,7 @@ public class MovimientoPersistenceMapper {
                 .valor(movimiento.getValor())
                 .saldo(movimiento.getSaldo())
                 .cuentaId(movimiento.getCuentaId())
+                .descripcion(movimiento.getDescripcion())
                 .build();
     }
 
@@ -30,6 +31,7 @@ public class MovimientoPersistenceMapper {
                 .valor(entity.getValor())
                 .saldo(entity.getSaldo())
                 .cuentaId(entity.getCuentaId())
+                .descripcion(entity.getDescripcion())
                 .build();
     }
 }

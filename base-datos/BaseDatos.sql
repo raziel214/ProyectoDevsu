@@ -68,6 +68,7 @@ CREATE TABLE movimiento (
     valor            NUMERIC(19,2) NOT NULL,    -- con signo (+ depósito, - retiro)
     saldo            NUMERIC(19,2) NOT NULL,    -- saldo resultante tras el movimiento
     cuenta_id        BIGINT        NOT NULL,
+    descripcion      VARCHAR(255),              -- metadata editable (único campo mutable; el ledger es inmutable)
     CONSTRAINT fk_movimiento_cuenta FOREIGN KEY (cuenta_id) REFERENCES cuenta (id)
 );
 

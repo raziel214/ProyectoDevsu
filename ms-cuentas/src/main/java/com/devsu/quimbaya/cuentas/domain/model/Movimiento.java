@@ -37,4 +37,12 @@ public class Movimiento {
 
     /** Identificador de la cuenta a la que pertenece (referencia). */
     private final Long cuentaId;
+
+    /**
+     * Descripción / nota libre del movimiento. Es el ÚNICO campo editable
+     * (metadata no financiera): el ledger es inmutable, así que {@code valor} y
+     * {@code saldo} nunca cambian tras registrarse. Corregir un monto se hace
+     * con un movimiento de reversa, no editando este.
+     */
+    private final String descripcion;
 }

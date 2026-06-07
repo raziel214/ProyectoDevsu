@@ -196,7 +196,7 @@ paths:
           $ref: '#/components/responses/NotFound'
     put:
       tags: [Movimientos]
-      summary: Actualizar movimiento (metadatos)
+      summary: Actualizar descripción del movimiento (el monto es inmutable)
       operationId: actualizarMovimiento
       requestBody:
         required: true
@@ -357,11 +357,21 @@ components:
           format: double
           description: Positivo = depósito, negativo = retiro. Distinto de cero.
           example: -575
+        descripcion:
+          type: string
+          description: Nota libre del movimiento (opcional, metadata).
+          maxLength: 255
+          example: "Retiro cajero"
 
     MovimientoUpdateRequest:
       type: object
+      description: >-
+        Único campo editable de un movimiento. El ledger es inmutable: el monto
+        (valor) y el saldo no se modifican. Corregir un monto se hace con un
+        movimiento de reversa.
+      required: [descripcion]
       properties:
-        tipoMovimiento: { $ref: '#/components/schemas/TipoMovimiento' }
+        descripcion: { type: string, maxLength: 255, example: "Pago de nómina" }
 
     MovimientoResponse:
       type: object
@@ -375,7 +385,8 @@ components:
           format: double
           description: Saldo disponible resultante tras el movimiento
           example: 1425
-        numeroCuenta: { type: string, example: "478758" }
+        cuentaId: { type: integer, format: int64, example: 1 }
+        descripcion: { type: string, nullable: true, example: "Pago de nómina" }
 
     ReporteEstadoCuenta:
       type: object

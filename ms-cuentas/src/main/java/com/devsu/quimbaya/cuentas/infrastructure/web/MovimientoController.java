@@ -74,13 +74,11 @@ public class MovimientoController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Actualizar movimiento")
+    @Operation(summary = "Actualizar descripción del movimiento (el monto es inmutable)")
     @ApiResponses({
             @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
             @ApiResponse(responseCode = "404", description = "Movimiento no encontrado",
-                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
-            @ApiResponse(responseCode = "422", description = "Saldo no disponible (F3)",
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     })
     public MovimientoResponse actualizar(@PathVariable Long id, @Valid @RequestBody MovimientoUpdateRequest request) {

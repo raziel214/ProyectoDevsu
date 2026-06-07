@@ -65,7 +65,7 @@ class FlujoMovimientoIntegrationTest {
 
         // 2. F2: depósito de 500 → el saldo pasa a 600
         Movimiento deposito = registrarMovimientoUseCase.registrar(
-                new RegistrarMovimientoCommand("9999999999", new BigDecimal("500.00")));
+                new RegistrarMovimientoCommand("9999999999", new BigDecimal("500.00"), "depósito de prueba"));
         assertEquals(0, deposito.getSaldo().compareTo(new BigDecimal("600.00")));
 
         // El nuevo saldo quedó persistido en la cuenta
@@ -75,7 +75,7 @@ class FlujoMovimientoIntegrationTest {
         // 3. F3: retiro de 1000 (sin fondos) → SaldoNoDisponibleException
         SaldoNoDisponibleException ex = assertThrows(SaldoNoDisponibleException.class, () ->
                 registrarMovimientoUseCase.registrar(
-                        new RegistrarMovimientoCommand("9999999999", new BigDecimal("-1000.00"))));
+                        new RegistrarMovimientoCommand("9999999999", new BigDecimal("-1000.00"), null)));
         assertTrue(ex.getMessage().contains("Saldo no disponible"));
 
         // 4. El saldo NO cambió tras el retiro rechazado (sigue en 600)

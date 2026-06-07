@@ -15,16 +15,16 @@ import org.springframework.stereotype.Component;
 public class MovimientoWebMapper {
 
     public RegistrarMovimientoCommand toRegistrarCommand(MovimientoRequest r) {
-        return new RegistrarMovimientoCommand(r.numeroCuenta(), r.valor());
+        return new RegistrarMovimientoCommand(r.numeroCuenta(), r.valor(), r.descripcion());
     }
 
     public ActualizarMovimientoCommand toActualizarCommand(MovimientoUpdateRequest r) {
-        return new ActualizarMovimientoCommand(r.valor());
+        return new ActualizarMovimientoCommand(r.descripcion());
     }
 
     public MovimientoResponse toResponse(Movimiento m) {
         return new MovimientoResponse(
                 m.getId(), m.getFecha(), m.getTipoMovimiento(),
-                m.getValor(), m.getSaldo(), m.getCuentaId());
+                m.getValor(), m.getSaldo(), m.getCuentaId(), m.getDescripcion());
     }
 }

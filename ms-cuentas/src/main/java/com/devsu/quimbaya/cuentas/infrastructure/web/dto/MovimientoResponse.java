@@ -14,6 +14,7 @@ public record MovimientoResponse(
         TipoMovimiento tipoMovimiento,
         BigDecimal valor,
         BigDecimal saldo,
-        Long cuentaId
+        Long cuentaId,
+        String descripcion
 ) {
 }

@@ -63,7 +63,7 @@ class MovimientoServiceTest {
         when(movimientoRepository.guardar(any(Movimiento.class))).thenAnswer(inv -> inv.getArgument(0));
 
         Movimiento mov = movimientoService.registrar(
-                new RegistrarMovimientoCommand("478758", new BigDecimal("500.00")));
+                new RegistrarMovimientoCommand("478758", new BigDecimal("500.00"), null));
 
         assertEquals(0, mov.getSaldo().compareTo(new BigDecimal("600.00")), "saldo = 100 + 500");
         assertEquals(TipoMovimiento.DEPOSITO, mov.getTipoMovimiento());
@@ -78,7 +78,7 @@ class MovimientoServiceTest {
                 .thenReturn(Optional.of(cuentaConSaldoDisponible(new BigDecimal("100.00"))));
 
         SaldoNoDisponibleException ex = assertThrows(SaldoNoDisponibleException.class, () ->
-                movimientoService.registrar(new RegistrarMovimientoCommand("478758", new BigDecimal("-500.00"))));
+                movimientoService.registrar(new RegistrarMovimientoCommand("478758", new BigDecimal("-500.00"), null)));
 
         assertEquals("Saldo no disponible", ex.getMessage());
         verify(movimientoRepository, never()).guardar(any());
@@ -90,7 +90,7 @@ class MovimientoServiceTest {
         when(cuentaRepository.buscarPorNumeroCuenta("000")).thenReturn(Optional.empty());
 
         assertThrows(CuentaNoEncontradaException.class, () ->
-                movimientoService.registrar(new RegistrarMovimientoCommand("000", new BigDecimal("100.00"))));
+                movimientoService.registrar(new RegistrarMovimientoCommand("000", new BigDecimal("100.00"), null)));
     }
 
     @Test

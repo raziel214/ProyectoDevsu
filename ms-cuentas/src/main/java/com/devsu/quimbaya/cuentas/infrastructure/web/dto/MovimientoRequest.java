@@ -2,6 +2,7 @@ package com.devsu.quimbaya.cuentas.infrastructure.web.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
@@ -15,6 +16,9 @@ public record MovimientoRequest(
         String numeroCuenta,
 
         @NotNull(message = "el valor es obligatorio")
-        BigDecimal valor
+        BigDecimal valor,
+
+        @Size(max = 255, message = "la descripción no puede superar 255 caracteres")
+        String descripcion
 ) {
 }
