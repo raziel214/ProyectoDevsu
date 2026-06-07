@@ -3,6 +3,7 @@ package com.devsu.quimbaya.cuentas.infrastructure.web.dto;
 import com.devsu.quimbaya.cuentas.domain.model.TipoCuenta;
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -21,8 +22,9 @@ class CuentaRequestJsonTest {
 
     // Mismo comportamiento que configuramos en application.yaml
     // (spring.jackson.mapper.accept-case-insensitive-enums: true)
-    private final ObjectMapper mapper = new ObjectMapper()
-            .configure(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS, true);
+    private final ObjectMapper mapper = JsonMapper.builder()
+            .enable(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS)
+            .build();
 
     @Test
     @DisplayName("'AHORROS' deserializa a TipoCuenta.AHORROS")
