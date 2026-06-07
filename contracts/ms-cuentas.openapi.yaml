@@ -248,7 +248,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/ReporteEstadoCuenta'
               example:
-                - Fecha: "10/2/2022"
+                - Fecha: "10/2/2022 10:15:30"
                   Cliente: Marianela Montalvo
                   "Numero Cuenta": "225487"
                   Tipo: Corriente
@@ -394,7 +394,7 @@ components:
         Fila del reporte de estado de cuenta. Las claves JSON respetan
         exactamente el ejemplo del enunciado (capitalizadas, con espacios).
       properties:
-        Fecha: { type: string, example: "10/2/2022" }
+        Fecha: { type: string, example: "10/2/2022 10:15:30" }
         Cliente: { type: string, example: Marianela Montalvo }
         "Numero Cuenta": { type: string, example: "225487" }
         Tipo: { type: string, example: Corriente }

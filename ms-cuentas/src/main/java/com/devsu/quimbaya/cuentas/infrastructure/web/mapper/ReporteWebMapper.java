@@ -8,12 +8,14 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * Traduce las líneas de dominio del reporte a la fila de respuesta JSON,
- * formateando la fecha al estilo del ejemplo del enunciado (d/M/yyyy).
+ * formateando la fecha al estilo del ejemplo del enunciado (d/M/yyyy) pero
+ * incluyendo la hora: en un estado de cuenta puede haber varios movimientos el
+ * mismo día, así que el timestamp completo permite distinguirlos y ordenarlos.
  */
 @Component
 public class ReporteWebMapper {
 
-    private static final DateTimeFormatter FECHA_FORMATTER = DateTimeFormatter.ofPattern("d/M/yyyy");
+    private static final DateTimeFormatter FECHA_FORMATTER = DateTimeFormatter.ofPattern("d/M/yyyy HH:mm:ss");
 
     public ReporteEstadoCuentaResponse toResponse(LineaEstadoCuenta linea) {
         return new ReporteEstadoCuentaResponse(

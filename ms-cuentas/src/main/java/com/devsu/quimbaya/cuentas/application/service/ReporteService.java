@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -60,6 +61,9 @@ public class ReporteService implements GenerarReporteUseCase {
             }
         }
 
+        // Estado de cuenta en orden cronológico (las filas vienen agrupadas por
+        // cuenta; las reordenamos por fecha para que el extracto tenga sentido).
+        lineas.sort(Comparator.comparing(LineaEstadoCuenta::fecha));
         return lineas;
     }
 }
