@@ -56,6 +56,14 @@ spring:
     username: ${RABBITMQ_USER:admin}
     password: ${RABBITMQ_PASSWORD:password123}
     virtual-host: ${RABBITMQ_VHOST:itilsupport}
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 2s
+        # Tras agotar reintentos, NO re-encolar: el mensaje va a la DLQ.
+        default-requeue-rejected: false
 
 server:
   port: ${SERVER_PORT:8086}
@@ -75,3 +83,13 @@ management:
     web:
       exposure:
         include: health,info
+
+# ============================================================
+# Topología de mensajería (comunicación asíncrona con ms-clientes)
+# ============================================================
+devsu:
+  rabbitmq:
+    exchange: devsu.clientes.exchange
+    cliente-sync-queue: devsu.cuentas.cliente-sync.queue
+    cliente-sync-dlq: devsu.cuentas.cliente-sync.dlq
+    cliente-routing-key: cliente.*
