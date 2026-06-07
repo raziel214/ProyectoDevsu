@@ -13,7 +13,8 @@ WORKDIR /app
 # si el pom no cambia, Docker reutiliza la descarga de dependencias.
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
+# Normaliza CRLF->LF en mvnw (por si se generó en Windows) y lo hace ejecutable.
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw dependency:go-offline -B
 
 # Ahora el código fuente y el empaquetado (sin tests; se corren en CI).
 COPY src/ src/
