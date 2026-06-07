@@ -6,6 +6,7 @@ import com.devsu.quimbaya.clientes.application.port.in.ConsultarClienteUseCase;
 import com.devsu.quimbaya.clientes.application.port.in.CrearClienteCommand;
 import com.devsu.quimbaya.clientes.application.port.in.CrearClienteUseCase;
 import com.devsu.quimbaya.clientes.application.port.in.EliminarClienteUseCase;
+import com.devsu.quimbaya.clientes.application.port.out.ClienteEventPublisherPort;
 import com.devsu.quimbaya.clientes.application.port.out.ClienteRepositoryPort;
 import com.devsu.quimbaya.clientes.application.port.out.PasswordHasherPort;
 import com.devsu.quimbaya.clientes.domain.exception.ClienteDuplicadoException;
@@ -18,14 +19,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * Servicio de aplicación: implementa los casos de uso del CRUD de Cliente (F1).
- *
- * <p>Es el centro de la capa de aplicación. Orquesta las reglas (validar
- * unicidad, hashear contraseña, construir el agregado) y delega la persistencia
- * en los <b>puertos de salida</b>, sin conocer su implementación (DIP).</p>
- *
- * <p>Implementa las cuatro interfaces de caso de uso; el adaptador web depende
- * de esas interfaces, no de esta clase concreta.</p>
+ * Servicio de aplicación: implementa los casos de uso del CRUD de Cliente (F1) y
+ * publica eventos de dominio para sincronizar el microservicio de Cuentas
+ * (comunicación asíncrona).
  */
 @Service
 @RequiredArgsConstructor
@@ -37,6 +33,7 @@ public class ClienteService implements
 
     private final ClienteRepositoryPort clienteRepository;
     private final PasswordHasherPort passwordHasher;
+    private final ClienteEventPublisherPort eventPublisher;
 
     @Override
     @Transactional
@@ -55,7 +52,9 @@ public class ClienteService implements
                 .estado(command.estado() != null ? command.estado() : Boolean.TRUE)
                 .build();
 
-        return clienteRepository.guardar(cliente);
+        Cliente guardado = clienteRepository.guardar(cliente);
+        eventPublisher.publicarCreado(guardado);
+        return guardado;
     }
 
     @Override
@@ -96,16 +95,18 @@ public class ClienteService implements
                 .estado(command.estado())
                 .build();
 
-        return clienteRepository.guardar(actualizado);
+        Cliente guardado = clienteRepository.guardar(actualizado);
+        eventPublisher.publicarActualizado(guardado);
+        return guardado;
     }
 
     @Override
     @Transactional
     public void eliminar(Long id) {
-        if (clienteRepository.buscarPorId(id).isEmpty()) {
-            throw new ClienteNoEncontradoException(id);
-        }
+        Cliente existente = clienteRepository.buscarPorId(id)
+                .orElseThrow(() -> new ClienteNoEncontradoException(id));
         clienteRepository.eliminarPorId(id);
+        eventPublisher.publicarEliminado(existente.getClienteId());
     }
 
     /** Garantiza que clienteId e identificación no estén ya registrados. */

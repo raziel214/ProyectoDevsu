@@ -1,6 +1,7 @@
 package com.devsu.quimbaya.clientes.application.service;
 
 import com.devsu.quimbaya.clientes.application.port.in.CrearClienteCommand;
+import com.devsu.quimbaya.clientes.application.port.out.ClienteEventPublisherPort;
 import com.devsu.quimbaya.clientes.application.port.out.ClienteRepositoryPort;
 import com.devsu.quimbaya.clientes.application.port.out.PasswordHasherPort;
 import com.devsu.quimbaya.clientes.domain.exception.ClienteDuplicadoException;
@@ -41,6 +42,9 @@ class ClienteServiceTest {
     @Mock
     private PasswordHasherPort passwordHasher;
 
+    @Mock
+    private ClienteEventPublisherPort eventPublisher;
+
     @InjectMocks
     private ClienteService clienteService;
 
@@ -66,6 +70,7 @@ class ClienteServiceTest {
         assertEquals("Jose Lema", resultado.getNombre());
         verify(passwordHasher).hash("1234");
         verify(clienteRepository).guardar(any(Cliente.class));
+        verify(eventPublisher).publicarCreado(any(Cliente.class)); // se publica el evento async
     }
 
     @Test

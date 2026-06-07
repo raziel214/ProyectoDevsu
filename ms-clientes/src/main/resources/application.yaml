@@ -77,3 +77,10 @@ management:
     web:
       exposure:
         include: health,info
+
+# ============================================================
+# Topología de mensajería (publicar eventos hacia ms-cuentas)
+# ============================================================
+devsu:
+  rabbitmq:
+    exchange: devsu.clientes.exchange
