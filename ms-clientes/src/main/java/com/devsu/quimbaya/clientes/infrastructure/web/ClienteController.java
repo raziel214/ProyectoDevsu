@@ -7,8 +7,13 @@ import com.devsu.quimbaya.clientes.application.port.in.EliminarClienteUseCase;
 import com.devsu.quimbaya.clientes.domain.model.Cliente;
 import com.devsu.quimbaya.clientes.infrastructure.web.dto.ClienteRequest;
 import com.devsu.quimbaya.clientes.infrastructure.web.dto.ClienteResponse;
+import com.devsu.quimbaya.clientes.infrastructure.web.dto.ErrorResponse;
 import com.devsu.quimbaya.clientes.infrastructure.web.mapper.ClienteWebMapper;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -46,6 +51,12 @@ public class ClienteController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Crear cliente")
+    @ApiResponses({
+            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "409", description = "Ya existe un cliente con ese clienteId o identificación",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    })
     public ClienteResponse crear(@Valid @RequestBody ClienteRequest request) {
         Cliente cliente = crearClienteUseCase.crear(mapper.toCrearCommand(request));
         return mapper.toResponse(cliente);
@@ -61,12 +72,20 @@ public class ClienteController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Obtener cliente por id")
+    @ApiResponse(responseCode = "404", description = "Cliente no encontrado",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     public ClienteResponse obtener(@PathVariable Long id) {
         return mapper.toResponse(consultarClienteUseCase.buscarPorId(id));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar cliente")
+    @ApiResponses({
+            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "404", description = "Cliente no encontrado",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    })
     public ClienteResponse actualizar(@PathVariable Long id, @Valid @RequestBody ClienteRequest request) {
         Cliente cliente = actualizarClienteUseCase.actualizar(id, mapper.toActualizarCommand(request));
         return mapper.toResponse(cliente);
@@ -75,6 +94,8 @@ public class ClienteController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Eliminar cliente")
+    @ApiResponse(responseCode = "404", description = "Cliente no encontrado",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     public void eliminar(@PathVariable Long id) {
         eliminarClienteUseCase.eliminar(id);
     }
