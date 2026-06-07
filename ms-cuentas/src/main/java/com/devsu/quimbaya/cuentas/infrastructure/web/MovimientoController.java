@@ -4,11 +4,16 @@ import com.devsu.quimbaya.cuentas.application.port.in.ActualizarMovimientoUseCas
 import com.devsu.quimbaya.cuentas.application.port.in.ConsultarMovimientoUseCase;
 import com.devsu.quimbaya.cuentas.application.port.in.RegistrarMovimientoUseCase;
 import com.devsu.quimbaya.cuentas.domain.model.Movimiento;
+import com.devsu.quimbaya.cuentas.infrastructure.web.dto.ErrorResponse;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.MovimientoRequest;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.MovimientoResponse;
 import com.devsu.quimbaya.cuentas.infrastructure.web.dto.MovimientoUpdateRequest;
 import com.devsu.quimbaya.cuentas.infrastructure.web.mapper.MovimientoWebMapper;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +46,14 @@ public class MovimientoController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Registrar movimiento (depósito/retiro)")
+    @ApiResponses({
+            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "404", description = "Cuenta no encontrada",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "422", description = "Saldo no disponible (F3)",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    })
     public MovimientoResponse registrar(@Valid @RequestBody MovimientoRequest request) {
         Movimiento movimiento = registrarMovimientoUseCase.registrar(mapper.toRegistrarCommand(request));
         return mapper.toResponse(movimiento);
@@ -54,12 +67,22 @@ public class MovimientoController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Obtener movimiento por id")
+    @ApiResponse(responseCode = "404", description = "Movimiento no encontrado",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     public MovimientoResponse obtener(@PathVariable Long id) {
         return mapper.toResponse(consultarMovimientoUseCase.buscarPorId(id));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar movimiento")
+    @ApiResponses({
+            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "404", description = "Movimiento no encontrado",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "422", description = "Saldo no disponible (F3)",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    })
     public MovimientoResponse actualizar(@PathVariable Long id, @Valid @RequestBody MovimientoUpdateRequest request) {
         Movimiento movimiento = actualizarMovimientoUseCase.actualizar(id, mapper.toActualizarCommand(request));
         return mapper.toResponse(movimiento);
