@@ -1,3 +1,77 @@
 spring:
   application:
     name: ms-cuentas
+
+  # ============================================================
+  # Spring Cloud Vault — secretos de BD (usuario/clave)
+  # El token lo resuelve VaultTokenResolver (login userpass) ANTES de arrancar.
+  # ============================================================
+  config:
+    import: optional:vault://
+  cloud:
+    vault:
+      uri: ${VAULT_URI:http://localhost:8200}
+      authentication: TOKEN
+      kv:
+        enabled: true
+        backend: secret
+        # Ambos contextos apuntan a la ruta permitida por la policy devsu-reader.
+        default-context: dev/devsu/ms-cuentas
+        application-name: dev/devsu/ms-cuentas
+
+  # ============================================================
+  # Datasource — usuario y clave vienen de Vault (secret/dev/devsu/ms-cuentas);
+  # los valores de abajo son solo fallback si Vault no está disponible.
+  # ============================================================
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/devsu_cuentas
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:devsu}
+    password: ${DB_PASSWORD:devsu}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Flyway gestiona el schema; Hibernate solo valida
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ============================================================
+  # Seguridad — Resource Server: valida los JWT del realm internos-dev
+  # ============================================================
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/internos-dev}
+
+  # ============================================================
+  # RabbitMQ — para la comunicación asíncrona (consumir ClienteEvent)
+  # Por defecto apunta a la instancia local itil_rabbitmq.
+  # ============================================================
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5673}
+    username: ${RABBITMQ_USER:admin}
+    password: ${RABBITMQ_PASSWORD:password123}
+    virtual-host: ${RABBITMQ_VHOST:itilsupport}
+
+server:
+  port: ${SERVER_PORT:8086}
+
+# ============================================================
+# VaultTokenResolver (corre antes de Spring): login userpass.
+# La contraseña se pasa por env var VAULT_USERPASS_PASSWORD (no se commitea).
+# ============================================================
+vault:
+  userpass:
+    username: ${VAULT_USERPASS_USERNAME:devsu-reader}
+    password: ${VAULT_USERPASS_PASSWORD:}
+
+# Actuator: health expuesto para Docker
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
