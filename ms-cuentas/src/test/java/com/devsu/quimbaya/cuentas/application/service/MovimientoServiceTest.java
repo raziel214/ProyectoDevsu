@@ -47,7 +47,7 @@ class MovimientoServiceTest {
         return Cuenta.builder()
                 .id(1L)
                 .numeroCuenta("478758")
-                .tipoCuenta(TipoCuenta.AHORRO)
+                .tipoCuenta(TipoCuenta.AHORROS)
                 .saldoInicial(new BigDecimal("1000.00"))
                 .saldoDisponible(saldo)
                 .estado(true)

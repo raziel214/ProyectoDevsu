@@ -60,7 +60,7 @@ class FlujoMovimientoIntegrationTest {
     void flujoDepositoRetiroYSaldoNoDisponible() {
         // 1. Crear una cuenta con saldo inicial 100 (se persiste en el Postgres real)
         Cuenta cuenta = crearCuentaUseCase.crear(new CrearCuentaCommand(
-                "9999999999", TipoCuenta.AHORRO, new BigDecimal("100.00"), true, "test"));
+                "9999999999", TipoCuenta.AHORROS, new BigDecimal("100.00"), true, "test"));
         assertEquals(0, cuenta.getSaldoDisponible().compareTo(new BigDecimal("100.00")));
 
         // 2. F2: depósito de 500 → el saldo pasa a 600

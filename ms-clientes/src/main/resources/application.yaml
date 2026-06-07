@@ -39,6 +39,11 @@ spring:
       hibernate:
         format_sql: true
 
+  # Acepta enums sin importar mayúsculas/minúsculas (Masculino, MASCULINO...)
+  jackson:
+    mapper:
+      accept-case-insensitive-enums: true
+
   # ============================================================
   # Seguridad — Resource Server: valida los JWT del realm internos-dev
   # ============================================================

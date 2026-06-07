@@ -7,6 +7,6 @@ package com.devsu.quimbaya.cuentas.domain.model;
  * mágicos y aporta tipado fuerte.</p>
  */
 public enum TipoCuenta {
-    AHORRO,
+    AHORROS,
     CORRIENTE
 }

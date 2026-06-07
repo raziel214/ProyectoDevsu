@@ -50,12 +50,14 @@ eventos, no una consulta directa a la BD de clientes.
 No hagas nada: al arrancar cada microservicio, **Flyway crea las tablas solo**.
 
 ### Opción B — Manual (con `BaseDatos.sql`)
-Para crear las BDs y tablas a mano (como superusuario):
-```bash
-psql -U postgres -f BaseDatos.sql
-```
-> Usa `\connect` para cambiar de base; ejecútalo con `psql` (no desde un cliente
-> que no soporte meta-comandos).
+El script tiene 3 pasos (comentados dentro del archivo):
+1. **Crear las bases** (`CREATE DATABASE`) — como superusuario.
+2. **Conectarse a `devsu_clientes`** y ejecutar la sección de la tabla `cliente`.
+3. **Conectarse a `devsu_cuentas`** y ejecutar la sección de `cuenta`,
+   `movimiento` y `cliente_ref`.
+
+> Se separó en secciones por base (en lugar de `\connect`) para que el script
+> sea SQL estándar y abra limpio en cualquier cliente/IDE.
 
 ## 🧩 Modelo de datos (resumen)
 

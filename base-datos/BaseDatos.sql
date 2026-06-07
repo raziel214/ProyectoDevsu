@@ -1,33 +1,31 @@
 -- ============================================================
 -- BaseDatos.sql — Proyecto Devsu (prueba técnica)
--- Script consolidado del esquema de las DOS bases de datos
+-- Esquema consolidado de las DOS bases de datos
 -- (patrón database-per-service: una BD por microservicio).
 --
--- NOTA: las migraciones Flyway de cada microservicio son la FUENTE DE VERDAD
--- del esquema. Este script es un snapshot consolidado para la entrega y para
--- crear las BDs manualmente si se desea. Ver README.md de esta carpeta.
---
--- Ejecutar como superusuario:
---   psql -U postgres -f BaseDatos.sql
+-- NOTA: las migraciones Flyway de cada microservicio son la FUENTE DE VERDAD;
+-- al arrancar cada app, Flyway crea las tablas automáticamente. Este script es
+-- un snapshot consolidado / referencia para crear las BDs a mano si se desea.
+-- Ver README.md de esta carpeta.
 -- ============================================================
 
--- ---------- (Opcional) Rol de aplicación ----------
--- Si se desea un usuario dedicado (en lugar del superusuario):
--- CREATE ROLE devsu WITH LOGIN PASSWORD 'Devsu.Db.2026';
 
--- ---------- Bases de datos (una por microservicio) ----------
+-- ============================================================
+-- PASO 1 — Crear las bases de datos (ejecutar como superusuario)
+-- ============================================================
 CREATE DATABASE devsu_clientes;
 CREATE DATABASE devsu_cuentas;
--- Si se creó el rol devsu, asignarle la propiedad:
+
+-- (Opcional) usuario dedicado de la aplicación:
+-- CREATE ROLE devsu WITH LOGIN PASSWORD 'Devsu.Db.2026';
 -- ALTER DATABASE devsu_clientes OWNER TO devsu;
 -- ALTER DATABASE devsu_cuentas  OWNER TO devsu;
 
 
 -- ============================================================
--- BD: devsu_clientes   (microservicio ms-clientes)
--- Equivale a la migración Flyway: V1__crear_tabla_cliente.sql
+-- PASO 2 — Conéctate a la base "devsu_clientes" y ejecuta esto
+--          (microservicio ms-clientes · migración V1__crear_tabla_cliente.sql)
 -- ============================================================
-\connect devsu_clientes
 
 -- Persona es @MappedSuperclass (no es tabla); sus columnas viven aquí.
 -- Cliente es la única entidad concreta -> una sola tabla "cliente".
@@ -48,17 +46,14 @@ CREATE TABLE cliente (
 
 
 -- ============================================================
--- BD: devsu_cuentas   (microservicio ms-cuentas)
--- Equivale a las migraciones Flyway:
---   V1__crear_tablas_cuenta_movimiento.sql
---   V2__crear_tabla_cliente_ref.sql
+-- PASO 3 — Conéctate a la base "devsu_cuentas" y ejecuta esto
+--          (microservicio ms-cuentas · migraciones V1 y V2)
 -- ============================================================
-\connect devsu_cuentas
 
 CREATE TABLE cuenta (
     id               BIGSERIAL     PRIMARY KEY,
     numero_cuenta    VARCHAR(20)   NOT NULL,
-    tipo_cuenta      VARCHAR(20)   NOT NULL,    -- AHORRO / CORRIENTE
+    tipo_cuenta      VARCHAR(20)   NOT NULL,    -- AHORROS / CORRIENTE
     saldo_inicial    NUMERIC(19,2) NOT NULL,
     saldo_disponible NUMERIC(19,2) NOT NULL,
     estado           BOOLEAN       NOT NULL,

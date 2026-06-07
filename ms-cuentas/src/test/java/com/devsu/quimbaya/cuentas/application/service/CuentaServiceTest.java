@@ -36,7 +36,7 @@ class CuentaServiceTest {
     private CuentaService cuentaService;
 
     private CrearCuentaCommand comandoValido() {
-        return new CrearCuentaCommand("478758", TipoCuenta.AHORRO, new BigDecimal("2000.00"), true, "jlema");
+        return new CrearCuentaCommand("478758", TipoCuenta.AHORROS, new BigDecimal("2000.00"), true, "jlema");
     }
 
     @Test
