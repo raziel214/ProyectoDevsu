@@ -190,7 +190,7 @@ cd ms-cuentas  && ./mvnw test     # unitarias + integración + contrato JSON
 |-----------|-----------|
 | **Esquema de BD** (`BaseDatos.sql`) | [`base-datos/`](base-datos/) |
 | **Contratos OpenAPI** (API-first) | [`contracts/`](contracts/) |
-| **Colección Postman** | _(secuencia clientes → cuentas → movimientos → reporte)_ |
+| **Colección Postman** | [`postman/`](postman/) — flujo Token → Clientes → Cuentas → Movimientos → Reporte |
 | **Documentación de decisiones** | [`best-practices/`](best-practices/) |
 | **Infraestructura** | [`infra/`](infra/) |
 

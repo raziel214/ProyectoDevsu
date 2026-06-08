@@ -1,0 +1,414 @@
+{
+  "info": {
+    "_postman_id": "a868f6de-8bc4-4cb2-8c9f-e9776367292e",
+    "name": "Dev-su-MScuentas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1780055"
+  },
+  "item": [
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "http://localhost:8086/api/cuentas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/api/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8086/api/cuentas' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg'"
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:8086/api/cuentas/1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/api/cuentas/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "cuentas",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8086/api/cuentas/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg'"
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:8086/api/cuentas/1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"numeroCuenta\": \"string\",\r\n  \"tipoCuenta\": \"AHORRO\",\r\n  \"saldoInicial\": 0,\r\n  \"estado\": true,\r\n  \"clienteId\": \"string\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/cuentas/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "cuentas",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8086/api/cuentas/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"numeroCuenta\": \"string\",\r\n  \"tipoCuenta\": \"AHORRO\",\r\n  \"saldoInicial\": 0,\r\n  \"estado\": true,\r\n  \"clienteId\": \"string\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:8086/api/cuentas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"numeroCuenta\": \"30401815786\",\r\n  \"tipoCuenta\": \"AHORRO\",\r\n  \"saldoInicial\": 1500000,\r\n  \"estado\": true,\r\n  \"clienteId\": \"1\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8086/api/cuentas' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDM2NTEsImlhdCI6MTc4MDg0MzM1MSwianRpIjoiNDQ2MTU4ZTktYmExYi00NzUzLTliMzctZTc5NTBhMTRjOGIxIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.oQWIgWLGY6NaOfipUz-ZEu4WSHqcTOEpFhP4cMwIanm_RdiFgj2sTuCL6C2FTKPfekJXkRxjD8CEfr2908m3NIiGITbM72Lm4tan6fKqZsGrzBw0l981DYFgOIrGMn2qvhEYcvW0s6juYmzpNXQki60LoEISgQoTHiBOJ_HaDaWas0i0ganbcV4B_zRMOi0tuZte8nxFI-S3jdOXwB100oyPejttZL1CzTATrCkk8ihL5NW-PHoXAKrwtSfuyFTeU0GFOEVbK26VH9NucqCn_XfF8djShjIDIB_gDA7-IWlaBiw1bWE8yqBya5MkEeHz8t17LlDtm_-n6euDY31HQg' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"numeroCuenta\": \"30401815786\",\r\n  \"tipoCuenta\": \"AHORRO\",\r\n  \"saldoInicial\": 1500000,\r\n  \"estado\": true,\r\n  \"clienteId\": \"1\"\r\n}'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Movimientos",
+      "item": [
+        {
+          "name": "http://localhost:8086/api/movimientos/1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/api/movimientos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "movimientos",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8086/api/movimientos/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA'"
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:8086/api/movimientos/1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"valor\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/movimientos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "movimientos",
+                "1"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8086/api/movimientos/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"valor\": 0\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:8086/api/movimientos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/api/movimientos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8086/api/movimientos' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA'"
+          },
+          "response": []
+        },
+        {
+          "name": "http://localhost:8086/api/movimientos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"numeroCuenta\": \"string\",\r\n  \"valor\": 0,\r\n  \"descripcion\": \"string\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/movimientos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8086/api/movimientos' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NDQ0NDIsImlhdCI6MTc4MDg0NDE0MiwianRpIjoiNzIyMjE2M2QtMTc3Yy00ZTFkLWFkN2QtNGYzMjdiODhkYTNiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.lgGBVgpJ4VyURnVj_AwccCDhsBwR7cuEeKfi-XNqibBH7SRLTW3nNMC-enSHhCA2-zrFpq3KIcz4053vIOfeYjQeCHMxDYObJgSmaoJxb16nEBFGOjDblApEgv73sgoVol1i0Q-5z4kMbN7XyM2kR97IdplV2W6G-egELOAuZu3Xb34YwEfeEuhYY-EUzqZ4s-R5H32yCt805lZGLYk2zP-my8V5DCMuI1ccBbqEjRgTWFZ0SFFOjS6ObHEvF606_djxN5kyHL5p8FJ553NnDM66Mna4rpHCOC-B2xKfJubrv97wdn3gCMAlxfFHs8jzFMdAYSfCGZ5qbthRYbNiuA' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"numeroCuenta\": \"string\",\r\n  \"valor\": 0\r\n}'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ReporteEstadoCuenta",
+      "item": [
+        {
+          "name": "http://localhost:8086/api/reportes?fechaInicio=2026-06-07&fechaFin=2026-06-07&cliente=CLI-002",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NzM4MjcsImlhdCI6MTc4MDg3MzUyNywianRpIjoiOTAyY2YzNDItNTE2Ny00OWZjLWE5YmItOWRiNjFhZmMxMmE1IiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.svgdYggUBh_3L41cMV1h8plDAFirbeCuzcycHcBBq8faH_jK_928doFlr8u3mpdZ4JcWn6d6SAHPzloSQ9BE9_vzswiOFbTU4FYQeTfLMIaacWVXoxU48ulXOiybrayUX1YGINKZAgPuAPQbvmAlpRBi78cFwFpyOZZ2V6kQ8kfzNhQC9sM7_KiVq9Uj5av7yf8F1ecKHl-V1jl3_9rjlK4U4KLwwUsqNR1ZOqOJPU1GP-hxXzMtdfSvzysasxeir_Mc39GtEjEL8-4XsDUax6638ThRVyJ-rBMY4VOndgk9By94FxXIkQantzJbiGf152vg_kmpGGCT_dsPr0wqhg"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/api/reportes?fechaInicio=2026-06-07&fechaFin=2026-06-07&cliente=CLI-002",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-06-07"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-06-07"
+                },
+                {
+                  "key": "cliente",
+                  "value": "CLI-002"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8086/api/reportes?fechaInicio=2026-06-07&fechaFin=2026-06-07&cliente=CLI-002' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA4NzM4MjcsImlhdCI6MTc4MDg3MzUyNywianRpIjoiOTAyY2YzNDItNTE2Ny00OWZjLWE5YmItOWRiNjFhZmMxMmE1IiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.svgdYggUBh_3L41cMV1h8plDAFirbeCuzcycHcBBq8faH_jK_928doFlr8u3mpdZ4JcWn6d6SAHPzloSQ9BE9_vzswiOFbTU4FYQeTfLMIaacWVXoxU48ulXOiybrayUX1YGINKZAgPuAPQbvmAlpRBi78cFwFpyOZZ2V6kQ8kfzNhQC9sM7_KiVq9Uj5av7yf8F1ecKHl-V1jl3_9rjlK4U4KLwwUsqNR1ZOqOJPU1GP-hxXzMtdfSvzysasxeir_Mc39GtEjEL8-4XsDUax6638ThRVyJ-rBMY4VOndgk9By94FxXIkQantzJbiGf152vg_kmpGGCT_dsPr0wqhg'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "http://localhost:8081/realms/internos-dev/protocol/openid-connect/token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "type": "text",
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "type": "text",
+              "key": "client_id",
+              "value": "ms-clientes"
+            },
+            {
+              "type": "text",
+              "key": "client_secret",
+              "value": "HpjsoBwAiNgTmpgoH4SLgO6BOFmA7W2D"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8081/realms/internos-dev/protocol/openid-connect/token",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "realms",
+            "internos-dev",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8081/realms/internos-dev/protocol/openid-connect/token' \\\r\n--header 'Content-Type: application/x-www-form-urlencoded' \\\r\n--data-urlencode 'grant_type=client_credentials' \\\r\n--data-urlencode 'client_id=ms-clientes' \\\r\n--data-urlencode 'client_secret=HpjsoBwAiNgTmpgoH4SLgO6BOFmA7W2D'"
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "info": {
+    "_postman_id": "20a9d627-595d-4a95-9a73-2e1832035cf8",
+    "name": "Dev-su-MSclients",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1780055"
+  },
+  "item": [
+    {
+      "name": "http://localhost:8081/realms/internos-dev/protocol/openid-connect/token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "type": "text",
+              "key": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "type": "text",
+              "key": "client_id",
+              "value": "ms-clientes"
+            },
+            {
+              "type": "text",
+              "key": "client_secret",
+              "value": "HpjsoBwAiNgTmpgoH4SLgO6BOFmA7W2D"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8081/realms/internos-dev/protocol/openid-connect/token",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "realms",
+            "internos-dev",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"http://localhost:8081/realms/internos-dev/protocol/openid-connect/token\" -H \"Content-Type: application/x-www-form-urlencoded\" -d \"grant_type=client_credentials&client_id=ms-clientes&client_secret=HpjsoBwAiNgTmpgoH4SLgO6BOFmA7W2D\"\r\n"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8085/api/clientes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODc2ODUsImlhdCI6MTc4MDc4NzM4NSwianRpIjoiZjg5YmNhZWYtYmVlNy00MzIyLWI2YTEtYTlhOWQ1MGJmNWZkIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.Jw4Wy1C6S8cI0Y5cfCxyZ8Z982CwpLdaNdhueBPwhuA8Rxg3czz7dpDR_njnwOCTwJC0dBh0YMr13PS_3jdtk7lbyUufwXi_mRWO_OgFzcQ0QX_8hDRw5yGeAr_riU0bU0fhi0YPs8U_Z1pSQVH9YAA7F0r2djvX7tmtDDTfiop2vmsNZWKIu6ukhtPOuFiLpFZV1oh4eL0GcJq2H_ZgsX7UdwNjRo9DlJZdr40E_9CViJ3Vo7wpeSKiMjz8PeamUZU-UkqTPjPodxmwW413u2Rc7wVCx501J5ZTOYNmqsIdNtO86l-rZn8freqJBK3J5keaaFE5XAevdFr2AJcWcA"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"John Fredy Quimbaya Orozco\",\r\n  \"genero\": \"MASCULINO\",\r\n  \"edad\": 44,\r\n  \"identificacion\": \"94041671\",\r\n  \"direccion\": \"Carrera 66B #2C-44\",\r\n  \"telefono\": \"3004756201\",\r\n  \"clienteId\": \"jquimbay\",\r\n  \"contrasena\": \"qwerty123\",\r\n  \"estado\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8085/api/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "clientes"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'http://localhost:8085/api/clientes' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODc2ODUsImlhdCI6MTc4MDc4NzM4NSwianRpIjoiZjg5YmNhZWYtYmVlNy00MzIyLWI2YTEtYTlhOWQ1MGJmNWZkIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.Jw4Wy1C6S8cI0Y5cfCxyZ8Z982CwpLdaNdhueBPwhuA8Rxg3czz7dpDR_njnwOCTwJC0dBh0YMr13PS_3jdtk7lbyUufwXi_mRWO_OgFzcQ0QX_8hDRw5yGeAr_riU0bU0fhi0YPs8U_Z1pSQVH9YAA7F0r2djvX7tmtDDTfiop2vmsNZWKIu6ukhtPOuFiLpFZV1oh4eL0GcJq2H_ZgsX7UdwNjRo9DlJZdr40E_9CViJ3Vo7wpeSKiMjz8PeamUZU-UkqTPjPodxmwW413u2Rc7wVCx501J5ZTOYNmqsIdNtO86l-rZn8freqJBK3J5keaaFE5XAevdFr2AJcWcA' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nombre\": \"John Fredy Quimbaya Orozco\",\r\n  \"genero\": \"MASCULINO\",\r\n  \"edad\": 44,\r\n  \"identificacion\": \"94041671\",\r\n  \"direccion\": \"Carrera 66B #2C-44\",\r\n  \"telefono\": \"3004756201\",\r\n  \"clienteId\": \"jquimbay\",\r\n  \"contrasena\": \"qwerty123\",\r\n  \"estado\": true\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8085/api/clientes/1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODc2ODUsImlhdCI6MTc4MDc4NzM4NSwianRpIjoiZjg5YmNhZWYtYmVlNy00MzIyLWI2YTEtYTlhOWQ1MGJmNWZkIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.Jw4Wy1C6S8cI0Y5cfCxyZ8Z982CwpLdaNdhueBPwhuA8Rxg3czz7dpDR_njnwOCTwJC0dBh0YMr13PS_3jdtk7lbyUufwXi_mRWO_OgFzcQ0QX_8hDRw5yGeAr_riU0bU0fhi0YPs8U_Z1pSQVH9YAA7F0r2djvX7tmtDDTfiop2vmsNZWKIu6ukhtPOuFiLpFZV1oh4eL0GcJq2H_ZgsX7UdwNjRo9DlJZdr40E_9CViJ3Vo7wpeSKiMjz8PeamUZU-UkqTPjPodxmwW413u2Rc7wVCx501J5ZTOYNmqsIdNtO86l-rZn8freqJBK3J5keaaFE5XAevdFr2AJcWcA"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8085/api/clientes/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "clientes",
+            "1"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8085/api/clientes/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODc2ODUsImlhdCI6MTc4MDc4NzM4NSwianRpIjoiZjg5YmNhZWYtYmVlNy00MzIyLWI2YTEtYTlhOWQ1MGJmNWZkIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.Jw4Wy1C6S8cI0Y5cfCxyZ8Z982CwpLdaNdhueBPwhuA8Rxg3czz7dpDR_njnwOCTwJC0dBh0YMr13PS_3jdtk7lbyUufwXi_mRWO_OgFzcQ0QX_8hDRw5yGeAr_riU0bU0fhi0YPs8U_Z1pSQVH9YAA7F0r2djvX7tmtDDTfiop2vmsNZWKIu6ukhtPOuFiLpFZV1oh4eL0GcJq2H_ZgsX7UdwNjRo9DlJZdr40E_9CViJ3Vo7wpeSKiMjz8PeamUZU-UkqTPjPodxmwW413u2Rc7wVCx501J5ZTOYNmqsIdNtO86l-rZn8freqJBK3J5keaaFE5XAevdFr2AJcWcA'"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8085/api/clientes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODc2ODUsImlhdCI6MTc4MDc4NzM4NSwianRpIjoiZjg5YmNhZWYtYmVlNy00MzIyLWI2YTEtYTlhOWQ1MGJmNWZkIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.Jw4Wy1C6S8cI0Y5cfCxyZ8Z982CwpLdaNdhueBPwhuA8Rxg3czz7dpDR_njnwOCTwJC0dBh0YMr13PS_3jdtk7lbyUufwXi_mRWO_OgFzcQ0QX_8hDRw5yGeAr_riU0bU0fhi0YPs8U_Z1pSQVH9YAA7F0r2djvX7tmtDDTfiop2vmsNZWKIu6ukhtPOuFiLpFZV1oh4eL0GcJq2H_ZgsX7UdwNjRo9DlJZdr40E_9CViJ3Vo7wpeSKiMjz8PeamUZU-UkqTPjPodxmwW413u2Rc7wVCx501J5ZTOYNmqsIdNtO86l-rZn8freqJBK3J5keaaFE5XAevdFr2AJcWcA"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8085/api/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "clientes"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'GET' \\\r\n  'http://localhost:8085/api/clientes' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODc2ODUsImlhdCI6MTc4MDc4NzM4NSwianRpIjoiZjg5YmNhZWYtYmVlNy00MzIyLWI2YTEtYTlhOWQ1MGJmNWZkIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.Jw4Wy1C6S8cI0Y5cfCxyZ8Z982CwpLdaNdhueBPwhuA8Rxg3czz7dpDR_njnwOCTwJC0dBh0YMr13PS_3jdtk7lbyUufwXi_mRWO_OgFzcQ0QX_8hDRw5yGeAr_riU0bU0fhi0YPs8U_Z1pSQVH9YAA7F0r2djvX7tmtDDTfiop2vmsNZWKIu6ukhtPOuFiLpFZV1oh4eL0GcJq2H_ZgsX7UdwNjRo9DlJZdr40E_9CViJ3Vo7wpeSKiMjz8PeamUZU-UkqTPjPodxmwW413u2Rc7wVCx501J5ZTOYNmqsIdNtO86l-rZn8freqJBK3J5keaaFE5XAevdFr2AJcWcA'"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8085/api/clientes/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODk4NjMsImlhdCI6MTc4MDc4OTU2MywianRpIjoiMTUzMjIzYTUtMTAzYi00MmMwLThkNWYtYjk0NWRmZjU0MmZiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.1DeHtNMJzCaCbvrcojdgLFLig5SU2BDyZ0OqwonZaIr0ZphKR8nJOjgAEmt3oBdOAl1fp8U_ydZxyIYC3DdKwNVxWoj_YUmhItCoZOO_PfPxAWB9sWxL6EexoImG53K5s0At3BQU3DO0SRvkxfOYUTDZJ_T-z0YYSFFOWTOle17DO0wgYee-fqaml5fHBgEVE86FlrGQBxBfsuJvHhC1l-zYjcaB3k4XdAbd2REKv57RdnjBcXHSfIEAHazzsgDEklID8HF1gIqrxcXKFbSoEfay0MNZQ4NuRrYnu07FwsBU73_UGT03ghBXx5wxax7sMu9AvSAuM9QptJwZn7BN7g"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"John Fredy Quimbaya Orozc\",\r\n  \"genero\": \"MASCULINO\",\r\n  \"edad\": 44,\r\n  \"identificacion\": \"94041671\",\r\n  \"direccion\": \"Carrera 66B #2C-44\",\r\n  \"telefono\": \"3004756201\",\r\n  \"clienteId\": \"jquimbay\",\r\n  \"contrasena\": \"qwerty123\",\r\n  \"estado\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8085/api/clientes/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "clientes",
+            "1"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'http://localhost:8085/api/clientes/1' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODk4NjMsImlhdCI6MTc4MDc4OTU2MywianRpIjoiMTUzMjIzYTUtMTAzYi00MmMwLThkNWYtYjk0NWRmZjU0MmZiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.1DeHtNMJzCaCbvrcojdgLFLig5SU2BDyZ0OqwonZaIr0ZphKR8nJOjgAEmt3oBdOAl1fp8U_ydZxyIYC3DdKwNVxWoj_YUmhItCoZOO_PfPxAWB9sWxL6EexoImG53K5s0At3BQU3DO0SRvkxfOYUTDZJ_T-z0YYSFFOWTOle17DO0wgYee-fqaml5fHBgEVE86FlrGQBxBfsuJvHhC1l-zYjcaB3k4XdAbd2REKv57RdnjBcXHSfIEAHazzsgDEklID8HF1gIqrxcXKFbSoEfay0MNZQ4NuRrYnu07FwsBU73_UGT03ghBXx5wxax7sMu9AvSAuM9QptJwZn7BN7g' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nombre\": \"John Fredy Quimbaya Orozc\",\r\n  \"genero\": \"MASCULINO\",\r\n  \"edad\": 44,\r\n  \"identificacion\": \"94041671\",\r\n  \"direccion\": \"Carrera 66B #2C-44\",\r\n  \"telefono\": \"3004756201\",\r\n  \"clienteId\": \"jquimbay\",\r\n  \"contrasena\": \"qwerty123\",\r\n  \"estado\": true\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:8085/api/clientes/2",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODk4NjMsImlhdCI6MTc4MDc4OTU2MywianRpIjoiMTUzMjIzYTUtMTAzYi00MmMwLThkNWYtYjk0NWRmZjU0MmZiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.1DeHtNMJzCaCbvrcojdgLFLig5SU2BDyZ0OqwonZaIr0ZphKR8nJOjgAEmt3oBdOAl1fp8U_ydZxyIYC3DdKwNVxWoj_YUmhItCoZOO_PfPxAWB9sWxL6EexoImG53K5s0At3BQU3DO0SRvkxfOYUTDZJ_T-z0YYSFFOWTOle17DO0wgYee-fqaml5fHBgEVE86FlrGQBxBfsuJvHhC1l-zYjcaB3k4XdAbd2REKv57RdnjBcXHSfIEAHazzsgDEklID8HF1gIqrxcXKFbSoEfay0MNZQ4NuRrYnu07FwsBU73_UGT03ghBXx5wxax7sMu9AvSAuM9QptJwZn7BN7g"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8085/api/clientes/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8085",
+          "path": [
+            "api",
+            "clientes",
+            "2"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'http://localhost:8085/api/clientes/2' \\\r\n  -H 'accept: */*' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJVc3FCb1hDNVVHWkNOZXo3VnkwYVpvS2VIUmkxaGEzejN5MGhRa2M4aWtzIn0.eyJleHAiOjE3ODA3ODk4NjMsImlhdCI6MTc4MDc4OTU2MywianRpIjoiMTUzMjIzYTUtMTAzYi00MmMwLThkNWYtYjk0NWRmZjU0MmZiIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgxL3JlYWxtcy9pbnRlcm5vcy1kZXYiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGQ1NjU4NDgtNjNhOS00YzY0LThmOWQtMTZkZTRiZjAwYTM4IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibXMtY2xpZW50ZXMiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwiZGVmYXVsdC1yb2xlcy1pbnRlcm5vcy1kZXYiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoiZW1haWwgcHJvZmlsZSIsImNsaWVudEhvc3QiOiIxNzIuMjEuMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbXMtY2xpZW50ZXMiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIxLjAuMSIsImNsaWVudF9pZCI6Im1zLWNsaWVudGVzIn0.1DeHtNMJzCaCbvrcojdgLFLig5SU2BDyZ0OqwonZaIr0ZphKR8nJOjgAEmt3oBdOAl1fp8U_ydZxyIYC3DdKwNVxWoj_YUmhItCoZOO_PfPxAWB9sWxL6EexoImG53K5s0At3BQU3DO0SRvkxfOYUTDZJ_T-z0YYSFFOWTOle17DO0wgYee-fqaml5fHBgEVE86FlrGQBxBfsuJvHhC1l-zYjcaB3k4XdAbd2REKv57RdnjBcXHSfIEAHazzsgDEklID8HF1gIqrxcXKFbSoEfay0MNZQ4NuRrYnu07FwsBU73_UGT03ghBXx5wxax7sMu9AvSAuM9QptJwZn7BN7g'"
+      },
+      "response": []
+    }
+  ]
+}
