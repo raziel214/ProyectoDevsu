@@ -214,6 +214,10 @@ Principios transversales: **Clean Architecture**, **SOLID**, **12-Factor**,
 
 ---
 
+## 📄 Licencia
+
+Distribuido bajo licencia **MIT**. Ver [`LICENSE`](LICENSE).
+
 ## 👤 Autor
 
 **John Fredy Quimbaya** — Prueba técnica Devsu.
