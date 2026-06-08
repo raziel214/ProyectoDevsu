@@ -17,10 +17,10 @@ sea idéntica en cualquier entorno.
 
 ---
 
-## 🚀 Escenario A — Despliegue autocontenido (entrega / evaluador)
+## 🚀 Despliegue (desde cero)
 
-Levanta toda la infraestructura desde cero. Es lo que debe ejecutar quien
-califique la prueba en una máquina limpia.
+Levanta toda la infraestructura desde cero — lo que ejecuta quien califique la
+prueba en una máquina limpia.
 
 ### 1. Requisitos
 - Docker Desktop / Docker Engine con Docker Compose v2.20+
@@ -62,29 +62,7 @@ docker compose up -d        # ms-clientes (8085) + ms-cuentas (8086)
 
 ---
 
-## 🏠 Escenario B — Local reutilizando infra existente
-
-En la máquina de desarrollo ya hay servicios equivalentes corriendo
-(stack `itilsupport`). Para **no duplicar recursos**, los microservicios se
-conectan a esas instancias en lugar de levantar nuevas.
-
-| Servicio | Instancia existente | Red | Acceso desde host |
-|----------|---------------------|-----|-------------------|
-| PostgreSQL | `shared_postgres` | `itilsupport_network_dev` | `localhost:5432` |
-| RabbitMQ   | `itil_rabbitmq` | `itil_network` | `localhost:5673` (AMQP), `:15673` (UI) |
-| Keycloak   | `itilsupport_keycloak` | `itilsupport_network_dev` | `localhost:8081` |
-| Vault      | `vault-server` | `itilsupport_network_dev` | `localhost:8200` |
-
-En este escenario **no se ejecutan** los compose de esta carpeta; se usan el
-perfil `local` de los microservicios y el `docker-compose.local.yml` de la raíz,
-que se unen a `itilsupport_network_dev` + `itil_network`.
-
-> Las carpetas de esta infra (`infra/`) quedan como **documentación reproducible**
-> de lo que debe instalarse y configurarse para la entrega.
-
----
-
-## 🔌 Puertos y credenciales (Escenario A — por defecto)
+## 🔌 Puertos y credenciales
 
 | Servicio | URL | Usuario | Contraseña |
 |----------|-----|---------|------------|

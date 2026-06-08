@@ -46,6 +46,9 @@ gestión de Clientes, Cuentas y Movimientos de un dominio bancario.
 
 > 📘 El **porqué** de cada decisión está documentado en
 > [`best-practices/`](best-practices/) — ver sección [Buenas prácticas](#-buenas-prácticas).
+>
+> 📐 Los **diagramas C4** (arquitectura productiva: Contexto → Contenedores →
+> Componentes) están en [`docs/diagramas/`](docs/diagramas/).
 
 ---
 
@@ -72,6 +75,7 @@ ProyectoDevsu/
 ├── base-datos/                 # BaseDatos.sql (esquema) + doc de migraciones
 ├── infra/                      # Docker Compose de Postgres, RabbitMQ, Keycloak, Vault
 ├── best-practices/             # Principios y decisiones de diseño (el "porqué")
+├── docs/diagramas/             # Diagramas de arquitectura C4 (Contexto/Contenedores/Componentes)
 └── README.md                   # (este archivo)
 ```
 
@@ -85,7 +89,7 @@ ProyectoDevsu/
 
 ---
 
-## 🚀 Despliegue paso a paso
+##  Despliegue paso a paso
 
 El despliegue tiene **dos fases**: (1) la infraestructura y (2) los microservicios.
 
